@@ -88,7 +88,22 @@ Follow these steps in order.
   If you want to inspect the application in your Windows browser, read the PORTS column. For example, a mapping ending in 8080->80/tcp means you can try:
   http://localhost:8080/
 
-  The command runs in the foreground, displaying output in your terminal. Allow it to finish initializing, then let it fuzz for a recorded period—for example, five minutes for an initial demonstration. That duration is a suggested setup check, not the paper’s experimental duration.
+  7.1. Build and start the PHUZZ fuzzer.
+
+  Create the output directory if it does not exist:
+
+    mkdir -p fuzzer/output
+
+  Start the fuzzer:
+
+    docker compose up --build --force-recreate fuzzer-dvwa-sqli-low-1
+
+  Allow PHUZZ to run for approximately five minutes
+  for an initial demonstration.
+
+  Press Ctrl+C to stop the fuzzer gracefully.
+  
+  The command runs in the foreground, displaying output in your terminal. Allow it to finish initializing, then let it fuzz for a recorded period—for example,   five minutes for an initial demonstration. That duration is a suggested setup check, not the paper’s experimental duration.
 
   During execution, PHUZZ generates test requests, the web application processes them, and feedback helps guide subsequent tests. Results are saved for inspection.
 
